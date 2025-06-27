@@ -1,6 +1,5 @@
-
-import React from 'react';
-import { Heart } from 'lucide-react';
+import React from "react";
+import { Heart } from "lucide-react";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -24,8 +23,9 @@ const Footer = () => {
               </span>
             </div>
             <p className="text-gray-300 text-sm leading-relaxed mb-4">
-              Future-proof IT solutions built with care. We transform visions into reality 
-              with cutting-edge technology and innovative approaches.
+              Future-proof IT solutions built with care. We transform visions
+              into reality with cutting-edge technology and innovative
+              approaches.
             </p>
             <div className="flex items-center text-sm text-gray-400">
               <span>Made with</span>
@@ -39,27 +39,42 @@ const Footer = () => {
             <h3 className="text-lg font-semibold mb-4">Services</h3>
             <ul className="space-y-2 text-sm text-gray-300">
               <li>
-                <a href="#" className="hover:text-purple-400 transition-colors duration-200">
+                <a
+                  href="#"
+                  className="hover:text-purple-400 transition-colors duration-200"
+                >
                   Custom Software Development
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-purple-400 transition-colors duration-200">
+                <a
+                  href="#"
+                  className="hover:text-purple-400 transition-colors duration-200"
+                >
                   Cloud Infrastructure & DevOps
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-purple-400 transition-colors duration-200">
+                <a
+                  href="#"
+                  className="hover:text-purple-400 transition-colors duration-200"
+                >
                   AI & Machine Learning
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-purple-400 transition-colors duration-200">
+                <a
+                  href="#"
+                  className="hover:text-purple-400 transition-colors duration-200"
+                >
                   Web & Mobile Development
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-purple-400 transition-colors duration-200">
+                <a
+                  href="#"
+                  className="hover:text-purple-400 transition-colors duration-200"
+                >
                   IT Consulting & Support
                 </a>
               </li>
@@ -71,27 +86,42 @@ const Footer = () => {
             <h3 className="text-lg font-semibold mb-4">Company</h3>
             <ul className="space-y-2 text-sm text-gray-300">
               <li>
-                <a href="#about" className="hover:text-purple-400 transition-colors duration-200">
+                <a
+                  href="#about"
+                  className="hover:text-purple-400 transition-colors duration-200"
+                >
                   About Us
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-purple-400 transition-colors duration-200">
+                <a
+                  href="#"
+                  className="hover:text-purple-400 transition-colors duration-200"
+                >
                   Our Team
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-purple-400 transition-colors duration-200">
+                <a
+                  href="#"
+                  className="hover:text-purple-400 transition-colors duration-200"
+                >
                   Careers
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-purple-400 transition-colors duration-200">
+                <a
+                  href="#"
+                  className="hover:text-purple-400 transition-colors duration-200"
+                >
                   Case Studies
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-purple-400 transition-colors duration-200">
+                <a
+                  href="#"
+                  className="hover:text-purple-400 transition-colors duration-200"
+                >
                   Blog
                 </a>
               </li>
@@ -102,9 +132,13 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-semibold mb-4">Contact</h3>
             <ul className="space-y-2 text-sm text-gray-300">
-              <li>hello@jellylabs.com</li>
-              <li>+1 (555) 123-4567</li>
-              <li>123 Innovation Drive<br />Tech City, TC 12345</li>
+              <li>hello@jellylabs.co.uk</li>
+              {/* <li>.</li> */}
+              <li>
+                3rd Floor, 86-90 Paul Street,
+                <br />  
+                London,EC2A 4NE
+              </li>
             </ul>
             <div className="mt-4">
               <a
@@ -123,13 +157,22 @@ const Footer = () => {
             © {currentYear} Jelly Labs. All rights reserved.
           </p>
           <div className="flex space-x-6 text-sm text-gray-400">
-            <a href="#" className="hover:text-purple-400 transition-colors duration-200">
+            <a
+              href="#"
+              className="hover:text-purple-400 transition-colors duration-200"
+            >
               Privacy Policy
             </a>
-            <a href="#" className="hover:text-purple-400 transition-colors duration-200">
+            <a
+              href="#"
+              className="hover:text-purple-400 transition-colors duration-200"
+            >
               Terms of Service
             </a>
-            <a href="#" className="hover:text-purple-400 transition-colors duration-200">
+            <a
+              href="#"
+              className="hover:text-purple-400 transition-colors duration-200"
+            >
               Cookie Policy
             </a>
           </div>

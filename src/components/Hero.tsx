@@ -22,7 +22,7 @@ const Hero = () => {
           {/* Badge */}
           <div className="inline-flex items-center px-4 py-2 bg-white/80 backdrop-blur-sm rounded-full border border-purple-200 mb-8 shadow-lg">
             <span className="text-sm font-medium bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              ✨ Trusted by 200+ Companies Worldwide
+              ✨ Trusted by 50+ Companies Worldwide
             </span>
           </div>
 

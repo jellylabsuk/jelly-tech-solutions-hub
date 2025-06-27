@@ -1,6 +1,5 @@
-
-import React, { useState, useEffect } from 'react';
-import { ArrowLeft, ArrowRight, Star } from 'lucide-react';
+import React, { useState, useEffect } from "react";
+import { ArrowLeft, ArrowRight, Star } from "lucide-react";
 
 const Testimonials = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -10,34 +9,41 @@ const Testimonials = () => {
       name: "Sarah Chen",
       position: "CTO, TechStart Inc.",
       company: "TechStart Inc.",
-      content: "Jelly Labs transformed our outdated systems into a modern, scalable platform. Their attention to detail and technical expertise exceeded our expectations. The team truly understands what it means to deliver quality.",
+      content:
+        "Jelly Labs transformed our outdated systems into a modern, scalable platform. Their attention to detail and technical expertise exceeded our expectations. The team truly understands what it means to deliver quality.",
       rating: 5,
-      avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b47c?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80"
+      avatar: "./public/19636.jpg",
     },
     {
       name: "Michael Rodriguez",
       position: "Founder, GrowthCo",
       company: "GrowthCo",
-      content: "Working with Jelly Labs was a game-changer for our startup. They didn't just build our app – they became strategic partners who helped us navigate complex technical decisions. Highly recommended!",
+      content:
+        "Working with Jelly Labs was a game-changer for our startup. They didn't just build our app – they became strategic partners who helped us navigate complex technical decisions. Highly recommended!",
       rating: 5,
-      avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80"
+      avatar:
+        "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80",
     },
     {
       name: "Emily Watson",
       position: "VP of Operations, RetailMax",
       company: "RetailMax",
-      content: "The AI solutions developed by Jelly Labs have revolutionized our inventory management. We've seen a 40% improvement in efficiency and significant cost savings. Their team is incredibly knowledgeable and responsive.",
+      content:
+        "The AI solutions developed by Jelly Labs have revolutionized our inventory management. We've seen a 40% improvement in efficiency and significant cost savings. Their team is incredibly knowledgeable and responsive.",
       rating: 5,
-      avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80"
+      avatar:
+        "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80",
     },
     {
       name: "David Kim",
       position: "IT Director, FinanceFirst",
       company: "FinanceFirst",
-      content: "Jelly Labs migrated our entire infrastructure to the cloud seamlessly. Zero downtime, enhanced security, and improved performance. They truly live up to their promise of future-proof solutions.",
+      content:
+        "Jelly Labs migrated our entire infrastructure to the cloud seamlessly. Zero downtime, enhanced security, and improved performance. They truly live up to their promise of future-proof solutions.",
       rating: 5,
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80"
-    }
+      avatar:
+        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80",
+    },
   ];
 
   useEffect(() => {
@@ -49,7 +55,7 @@ const Testimonials = () => {
   }, [testimonials.length]);
 
   const goToPrevious = () => {
-    setCurrentIndex((prevIndex) => 
+    setCurrentIndex((prevIndex) =>
       prevIndex === 0 ? testimonials.length - 1 : prevIndex - 1
     );
   };
@@ -68,14 +74,14 @@ const Testimonials = () => {
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
-            What Our{' '}
+            What Our{" "}
             <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
               Clients Say
             </span>
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Don't just take our word for it. Hear from the companies we've helped transform 
-            their technology and accelerate their growth.
+            Don't just take our word for it. Hear from the companies we've
+            helped transform their technology and accelerate their growth.
           </p>
         </div>
 
@@ -86,7 +92,10 @@ const Testimonials = () => {
               {/* Stars */}
               <div className="flex items-center mb-6">
                 {[...Array(testimonials[currentIndex].rating)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
+                  <Star
+                    key={i}
+                    className="w-5 h-5 text-yellow-400 fill-current"
+                  />
                 ))}
               </div>
 
@@ -97,11 +106,14 @@ const Testimonials = () => {
 
               {/* Avatar and Info */}
               <div className="flex flex-col items-center">
-                <img
-                  src={testimonials[currentIndex].avatar}
-                  alt={testimonials[currentIndex].name}
-                  className="w-16 h-16 rounded-full mb-4 border-4 border-gradient-to-r from-blue-500 to-purple-600"
-                />
+                <div className="w-20 h-20 p-1 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 mb-4">
+                  <img
+                    src={testimonials?.[currentIndex]?.avatar}
+                    alt={testimonials?.[currentIndex]?.name || "Avatar"}
+                    className="w-full h-full object-cover rounded-full"
+                  />
+                </div>
+
                 <h4 className="text-lg font-semibold text-gray-900 mb-1">
                   {testimonials[currentIndex].name}
                 </h4>
@@ -136,9 +148,9 @@ const Testimonials = () => {
                 key={index}
                 onClick={() => setCurrentIndex(index)}
                 className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                  index === currentIndex 
-                    ? 'bg-gradient-to-r from-blue-500 to-purple-600 scale-125' 
-                    : 'bg-gray-300 hover:bg-gray-400'
+                  index === currentIndex
+                    ? "bg-gradient-to-r from-blue-500 to-purple-600 scale-125"
+                    : "bg-gray-300 hover:bg-gray-400"
                 }`}
               />
             ))}

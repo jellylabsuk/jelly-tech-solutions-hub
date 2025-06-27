@@ -1,7 +1,7 @@
-
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Send } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import axios from "axios";
 
 const Contact = () => {
   const { toast } = useToast();
@@ -20,9 +20,9 @@ const Contact = () => {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     // Basic validation
     if (!formData.name || !formData.email || !formData.message) {
       toast({
@@ -33,19 +33,41 @@ const Contact = () => {
       return;
     }
 
-    // Simulate form submission
-    toast({
-      title: "Message Sent!",
-      description: "Thank you for your inquiry. We'll get back to you within 24 hours.",
-    });
+    try {
+      const response = await fetch("https://mail-yg9r.onrender.com/send-lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...formData,
+          toEmail: "mnmfyn@gmail.com"
+        })
+      });
 
-    // Reset form
-    setFormData({
-      name: '',
-      email: '',
-      company: '',
-      message: ''
-    });
+      const result = await response.json();
+
+      if (result.success) {
+        toast({
+          title: "Message Sent!",
+          description: "Thank you for your inquiry. We'll get back to you within 24 hours."
+        });
+
+        setFormData({
+          name: '',
+          email: '',
+          company: '',
+          message: '',
+          // website: '' // honeypot
+        });
+      } else {
+        throw new Error("Failed to send");
+      }
+    } catch (error) {
+      toast({
+        title: "Submission Failed",
+        description: "Something went wrong. Try again later.",
+        variant: "destructive"
+      });
+    }
   };
 
   return (
@@ -64,7 +86,7 @@ const Contact = () => {
             </span>
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Ready to transform your business with cutting-edge technology? 
+            Ready to transform your business with cutting-edge technology?
             Get in touch and let's discuss how we can help you achieve your goals.
           </p>
         </div>
@@ -73,7 +95,7 @@ const Contact = () => {
           {/* Contact Information */}
           <div>
             <h3 className="text-2xl font-bold text-gray-900 mb-8">Get in Touch</h3>
-            
+
             <div className="space-y-6 mb-8">
               <div className="flex items-center">
                 <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mr-4">
@@ -81,27 +103,27 @@ const Contact = () => {
                 </div>
                 <div>
                   <h4 className="font-semibold text-gray-900">Email</h4>
-                  <p className="text-gray-600">hello@jellylabs.com</p>
+                  <p className="text-gray-600">hello@jellylabs.co.uk</p>
                 </div>
               </div>
-              
-              <div className="flex items-center">
+
+              {/* <div className="flex items-center">
                 <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center mr-4">
                   <Phone className="w-6 h-6 text-white" />
                 </div>
                 <div>
                   <h4 className="font-semibold text-gray-900">Phone</h4>
-                  <p className="text-gray-600">+1 (555) 123-4567</p>
+                  <p className="text-gray-600">.</p>
                 </div>
-              </div>
-              
+              </div> */}
+
               <div className="flex items-center">
                 <div className="w-12 h-12 bg-gradient-to-r from-pink-500 to-blue-600 rounded-2xl flex items-center justify-center mr-4">
                   <MapPin className="w-6 h-6 text-white" />
                 </div>
                 <div>
                   <h4 className="font-semibold text-gray-900">Office</h4>
-                  <p className="text-gray-600">123 Innovation Drive, Tech City, TC 12345</p>
+                  <p className="text-gray-600">3rd Floor, 86-90 Paul Street,London,EC2A4NE</p>
                 </div>
               </div>
             </div>
@@ -134,7 +156,7 @@ const Contact = () => {
           <div>
             <form onSubmit={handleSubmit} className="bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-2xl border border-gray-200/50">
               <h3 className="text-2xl font-bold text-gray-900 mb-6">Send us a Message</h3>
-              
+
               <div className="space-y-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
